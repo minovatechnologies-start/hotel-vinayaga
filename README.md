@@ -9,12 +9,12 @@ The React + Vite preview uses the existing menu, ordering, tracking, and deliver
 
 1. Install Node.js `20.19+` or `22.12+`.
 2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` and set the API URL and contact numbers.
+3. Set the Apps Script Web App URL and contact numbers in the root `config.js`.
 4. Run `npm run dev` and open the React preview at `/react.html`. The delivery view is at `/react-delivery.html`.
 
-The React app uses demo menu data when `VITE_API_URL` is empty. With the API configured, it loads the live menu, submits orders, and polls order status. The delivery view requires the API.
+The customer and delivery pages use the root `config.js` for the live Apps Script API and contact links. The customer page loads menu and village data from the sheet, submits orders, and polls order status. The delivery view requires the API. The Apps Script deployment must be accessible as a Web App to the site.
 
-`VITE_*` settings are included in browser code and are public; do not put credentials or private keys in them. The original root `config.js` remains ignored by Git.
+These settings are included in browser code and are public; do not put credentials or private keys in `config.js`.
 
 The customer Orders view keeps order summaries and the last known status in the current browser's local storage, then refreshes active statuses using the existing API. This history is specific to that browser/profile and is not shared across devices; server-wide history requires backend support.
 
