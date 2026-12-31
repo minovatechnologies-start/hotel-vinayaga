@@ -24,4 +24,4 @@ The customer Orders view keeps order summaries and the last known status in the 
 - `npm run build` creates the static React build in `dist/`.
 - `npm run preview` serves the production build locally.
 
-The original static pages remain available at `/` and `/delivery.html` while the React version is validated. The React preview uses separate entry paths until cutover is approved.
+The production build serves the React ordering page at `/` and `/react.html`, and the delivery view at `/react-delivery.html`. The original static HTML files are not included in the production build.

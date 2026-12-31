@@ -7,6 +7,7 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: {
+        index: fileURLToPath(new URL("./index.html", import.meta.url)),
         order: fileURLToPath(new URL("./react.html", import.meta.url)),
         delivery: fileURLToPath(new URL("./react-delivery.html", import.meta.url)),
       },
