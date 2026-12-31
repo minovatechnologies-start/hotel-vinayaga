@@ -278,23 +278,34 @@ export default function OrderPage() {
     if (!API) return undefined;
     let active = true;
 
-    fetch(API)
-      .then((response) => {
+    const loadLiveData = async () => {
+      const liveUrl = new URL(API);
+      liveUrl.searchParams.set("_", String(Date.now()));
+
+      try {
+        const response = await fetch(liveUrl.toString(), {
+          cache: "no-store",
+        });
         if (!response.ok) throw new Error(`Request failed (${response.status})`);
-        return response.json();
-      })
-      .then((result) => {
+        const result = await response.json();
         if (!result.ok) throw new Error(result.error || "Menu unavailable");
-        if (active) setData(result);
-      })
-      .catch(() => {
+        if (active) {
+          setData(result);
+          setMenuError("");
+        }
+      } catch {
         if (active) {
           setMenuError("Menu load ஆகல. Page-a refresh பண்ணுங்க, இல்ல call பண்ணுங்க.");
         }
-      });
+      }
+    };
+
+    loadLiveData();
+    const interval = window.setInterval(loadLiveData, 30000);
 
     return () => {
       active = false;
+      window.clearInterval(interval);
     };
   }, []);
 
