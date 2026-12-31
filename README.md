@@ -1,5 +1,7 @@
 # Vinayaga Hotel
 
+Client-Vinayaga-Hotel — my first client.
+
 The React + Vite preview uses the existing menu, ordering, tracking, and delivery workflows.
 
 ## Run locally
