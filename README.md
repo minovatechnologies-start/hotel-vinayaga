@@ -1,2 +1,24 @@
-# Vinayaga-hotel
-this my first website
+# Vinayaga Hotel
+
+The React + Vite preview uses the existing menu, ordering, tracking, and delivery workflows.
+
+## Run locally
+
+1. Install Node.js `20.19+` or `22.12+`.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local` and set the API URL and contact numbers.
+4. Run `npm run dev` and open the React preview at `/react.html`. The delivery view is at `/react-delivery.html`.
+
+The React app uses demo menu data when `VITE_API_URL` is empty. With the API configured, it loads the live menu, submits orders, and polls order status. The delivery view requires the API.
+
+`VITE_*` settings are included in browser code and are public; do not put credentials or private keys in them. The original root `config.js` remains ignored by Git.
+
+The customer Orders view keeps order summaries and the last known status in the current browser's local storage, then refreshes active statuses using the existing API. This history is specific to that browser/profile and is not shared across devices; server-wide history requires backend support.
+
+## Build
+
+- `npm test` runs the focused order-total and quantity tests.
+- `npm run build` creates the static React build in `dist/`.
+- `npm run preview` serves the production build locally.
+
+The original static pages remain available at `/` and `/delivery.html` while the React version is validated. The React preview uses separate entry paths until cutover is approved.
